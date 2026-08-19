@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KasirKu - Sistem Kasir & Akuntansi</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="sidebar">
+    <h2>💰 KasirKu</h2>
+    <p>Sistem Kasir & Akuntansi</p>
+
+    <button onclick="showPage('dashboard')">📊 Dashboard</button>
+    <button onclick="showPage('kasir')">🛒 Kasir</button>
+    <button onclick="showPage('produk')">📦 Produk</button>
+    <button onclick="showPage('transaksi')">🧾 Transaksi</button>
+    <button onclick="showPage('jurnal')">📚 Jurnal</button>
+    <button onclick="showPage('laporan')">📈 Laporan</button>
+</div>
+
+<div class="content">
+
+    <!-- DASHBOARD -->
+    <section id="dashboard" class="page">
+        <h1>Dashboard</h1>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>Penjualan</h3>
+                <h2 id="totalPenjualan">Rp 0</h2>
+            </div>
+
+            <div class="card">
+                <h3>Total Transaksi</h3>
+                <h2 id="jumlahTransaksi">0</h2>
+            </div>
+
+            <div class="card">
+                <h3>Modal / HPP</h3>
+                <h2 id="totalHpp">Rp 0</h2>
+            </div>
+
+            <div class="card">
+                <h3>Laba</h3>
+                <h2 id="totalLaba">Rp 0</h2>
+            </div>
+
+        </div>
+
+        <div class="box">
+            <h2>Transaksi Terbaru</h2>
+            <div id="dashboardTransaksi"></div>
+        </div>
+    </section>
+
+
+    <!-- KASIR -->
+    <section id="kasir" class="page hidden">
+
+        <h1>Kasir</h1>
+
+        <div class="kasir-container">
+
+            <div class="box">
+                <h2>Daftar Produk</h2>
+
+                <input
+                    type="text"
+                    id="searchProduk"
+                    placeholder="Cari produk..."
+                    onkeyup="tampilkanProduk()"
+                >
+
+                <div id="daftarProduk" class="produk-grid"></div>
+            </div>
+
+            <div class="box keranjang">
+
+                <h2>Keranjang</h2>
+
+                <div id="keranjang"></div>
+
+                <hr>
+
+                <div class="form-group">
+                    <label>Diskon</label>
+                    <input
+                        type="number"
+                        id="diskon"
+                        value="0"
+                        oninput="hitungTotal()"
+                    >
+                </div>
+
+                <h3>Subtotal:
+                    <span id="subtotal">Rp 0</span>
+                </h3>
+
+                <h2>Total:
+                    <span id="totalBayar">Rp 0</span>
+                </h2>
+
+                <div class="form-group">
+                    <label>Uang Bayar</label>
+                    <input
+                        type="number"
+                        id="uangBayar"
+                        oninput="hitungKembalian()"
+                    >
+                </div>
+
+                <h3>Kembalian:
+                    <span id="kembalian">Rp 0</span>
+                </h3>
+
+                <button class="btn-success" onclick="prosesTransaksi()">
+                    💵 BAYAR
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- PRODUK -->
+    <section id="produk" class="page hidden">
+
+        <h1>Data Produk</h1>
+
+        <div class="box">
+
+            <button class="btn-primary" onclick="tambahProduk()">
+                + Tambah Produk
+            </button>
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Kode</th>
+                        <th>Nama</th>
+                        <th>Kategori</th>
+                        <th>Harga</th>
+                        <th>HPP</th>
+                        <th>Stok</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+
+                <tbody id="tabelProduk"></tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+    <!-- TRANSAKSI -->
+    <section id="transaksi" class="page hidden">
+
+        <h1>Riwayat Transaksi</h1>
+
+        <div class="box">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Tanggal</th>
+                        <th>Total</th>
+                        <th>Bayar</th>
+                        <th>Kembalian</th>
+                    </tr>
+                </thead>
+
+                <tbody id="tabelTransaksi"></tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+    <!-- JURNAL -->
+    <section id="jurnal" class="page hidden">
+
+        <h1>Jurnal Umum</h1>
+
+        <div class="box">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Tanggal</th>
+                        <th>Keterangan</th>
+                        <th>Akun</th>
+                        <th>Debit</th>
+                        <th>Kredit</th>
+                    </tr>
+                </thead>
+
+                <tbody id="tabelJurnal"></tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+    <!-- LAPORAN -->
+    <section id="laporan" class="page hidden">
+
+        <h1>Laporan Keuangan</h1>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>Penjualan</h3>
+                <h2 id="laporanPenjualan">Rp 0</h2>
+            </div>
+
+            <div class="card">
+                <h3>HPP</h3>
+                <h2 id="laporanHpp">Rp 0</h2>
+            </div>
+
+            <div class="card">
+                <h3>Laba Kotor</h3>
+                <h2 id="laporanLaba">Rp 0</h2>
+            </div>
+
+        </div>
+
+        <div class="box">
+
+            <h2>Laporan Laba Rugi</h2>
+
+            <p>
+                Penjualan:
+                <strong id="lrPenjualan">Rp 0</strong>
+            </p>
+
+            <p>
+                Harga Pokok Penjualan:
+                <strong id="lrHpp">Rp 0</strong>
+            </p>
+
+            <hr>
+
+            <h2>
+                Laba Kotor:
+                <strong id="lrLaba">Rp 0</strong>
+            </h2>
+
+        </div>
+
+    </section>
+
+</div>
+
+<script src="app.js"></script>
+
+</body>
+</html>
